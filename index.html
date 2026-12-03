@@ -1,0 +1,193 @@
+<html lang="id">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Data Nilai Siswa</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --background: #eef2ff;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background:
+        radial-gradient(circle at top left, #c7d2fe 0, transparent 35%),
+        linear-gradient(135deg, var(--background), #f8fafc);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      width: min(520px, 100%);
+      padding: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 18px 45px rgba(79, 70, 229, 0.16);
+    }
+
+    h2,
+    h3 {
+      margin-top: 0;
+      color: #312e81;
+    }
+
+    h2 {
+      margin-bottom: 24px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    h3 {
+      margin: 24px 0 14px;
+      font-size: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      height: 46px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    button {
+      width: 100%;
+      height: 48px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.24);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.28);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    hr {
+      margin: 28px 0 0;
+      border: 0;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    #hasil {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #hasil:empty {
+      display: none;
+    }
+
+    #hasil li {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    #hasil li:first-child {
+      border-radius: 10px 10px 0 0;
+    }
+
+    #hasil li:last-child {
+      border-bottom: 0;
+      border-radius: 0 0 10px 10px;
+    }
+
+    #hasil li:nth-child(odd) {
+      background: #f8fafc;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 16px;
+      }
+
+      main {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+
+      h2 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Form Data Nilai Siswa</h2>
+
+    <label for="nama">Nama Siswa:</label>
+    <input type="text" id="nama"><br><br>
+
+    <label for="kelas">Kelas:</label>
+    <input type="text" id="kelas"><br><br>
+
+    <label for="mapel">Mata Pelajaran:</label>
+    <select id="mapel">
+      <option value="">Pilih Mata Pelajaran</option>
+      <option value="Pemrograman">Pemrograman</option>
+      <option value="Basis Data">Basis Data</option>
+      <option value="Matematika">Matematika</option>
+      <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+      <option value="Bahasa Inggris">Bahasa Inggris</option>
+    </select><br><br>
+
+    <label for="nilai">Nilai:</label>
+    <input type="number" id="nilai" min="0" max="100"><br><br>
+
+    <button type="button" id="btnSimpan">Simpan</button>
+
+    <hr>
+
+    <h3>Hasil Input Nilai Siswa</h3>
+    <ul id="hasil"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
